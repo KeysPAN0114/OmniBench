@@ -1,0 +1,159 @@
+{
+  "name": "OmniBench",
+  "owner_uuid": "f8c536e953dc4c4eba1d7d7bc8ff59f6",
+  "creator_uuid": "f8c536e953dc4c4eba1d7d7bc8ff59f6",
+  "created_at": "2026-12-08 22:39:49",
+  "updated_at": "2026-12-08 22:39:49",
+  "modifier_uuid": "f8c536e953dc4c4eba1d7d7bc8ff59f6",
+  "content": "OmniBench ESP32-P4 multifunctional debugging bench",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "a0cd908488ccd5b7",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "4de70031b12132be": {
+        "uuid": "4de70031b12132be",
+        "title": "Board1_1",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "680112ffead2add1": {
+        "uuid": "680112ffead2add1",
+        "name": "Schematic1",
+        "board": "4de70031b12132be",
+        "source": "",
+        "version": "1797170195000",
+        "updateTime": 1797170195000
+      }
+    },
+    "sheets": {
+      "07183804f073c43d": {
+        "uuid": "07183804f073c43d",
+        "title": "01_Power",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797169835363",
+        "updateTime": 1797169835363
+      },
+      "249be50a894ad663": {
+        "uuid": "249be50a894ad663",
+        "title": "02_Core",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797170088162",
+        "updateTime": 1797170088162
+      },
+      "8da483dbc34faafe": {
+        "uuid": "8da483dbc34faafe",
+        "title": "03_USB_Dual",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797170142378",
+        "updateTime": 1797170142378
+      },
+      "271f688ad5ddc59a": {
+        "uuid": "271f688ad5ddc59a",
+        "title": "04_Display_Touch",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797170188178",
+        "updateTime": 1797170188178
+      },
+      "ed6c14a8f091aba0": {
+        "uuid": "ed6c14a8f091aba0",
+        "title": "05_Camera_MIPI",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797170189336",
+        "updateTime": 1797170189336
+      },
+      "ab1dac158450f9d8": {
+        "uuid": "ab1dac158450f9d8",
+        "title": "06_Audio",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797170190472",
+        "updateTime": 1797170190472
+      },
+      "41d6df1f1fc70364": {
+        "uuid": "41d6df1f1fc70364",
+        "title": "07_UART_Debug",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 8,
+        "source": "",
+        "version": "1797170191681",
+        "updateTime": 1797170191681
+      },
+      "12e02e61ba7d8f91": {
+        "uuid": "12e02e61ba7d8f91",
+        "title": "08_Sensors_Current_SD",
+        "schematic_uuid": "680112ffead2add1",
+        "zIndex": 9,
+        "source": "",
+        "version": "1797170192838",
+        "updateTime": 1797170192838
+      }
+    },
+    "pcbs": {
+      "d6c094f51940fe92": {
+        "uuid": "d6c094f51940fe92",
+        "title": "PCB1",
+        "board": "4de70031b12132be",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796819715454",
+        "updateTime": 1796819715454
+      }
+    },
+    "panels": {
+      "9e18469ee6689bcf": {
+        "uuid": "9e18469ee6689bcf",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "f8c536e953dc4c4eba1d7d7bc8ff59f6"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "a0cd908488ccd5b7",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

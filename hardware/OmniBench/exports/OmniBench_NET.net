@@ -1,0 +1,391 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+TO-263-5_L10.2-W9.0-P1.70-TL-LS15.2
+PARTTYPE
+LM2596S-3.3
+DESCRIPTION
+功能类型:降压型;工作电压:4.5V~40V;输出电压:3.3V;输出电流:3A;输出类型:固定;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LM2596S-3.3
+PCB Layer
+Default
+Symbol
+LM2596S-3.3_C19631822
+Designator
+U1
+Description
+功能类型:降压型;工作电压:4.5V~40V;输出电压:3.3V;输出电流:3A;输出类型:固定;
+Features
+过流保护
+Output Type
+固定
+Switch tube (built-in/external)
+内置
+Quiescent Current
+2mA
+Topology
+降压式
+Number of Outputs
+1
+Synchronous Rectifier
+否
+Operating Temperature
+-20℃~+70℃
+Frequency - Switching
+170kHz
+Output Current
+3A
+Output Voltage
+3.3V
+Voltage - Supply
+4.5V~40V
+Function
+降压型
+3D Model Title
+TO-263-5_L10.2-W9.0-P1.70-TL-LS15.2
+Supplier
+LCSC
+Datasheet
+https://item.szlcsc.com/datasheet/LM2596S-3.3/20927372.html
+JLCPCB Part Class
+Extended Part
+Supplier Footprint
+TO-263-5L
+Manufacturer Part
+LM2596S-3.3
+Manufacturer
+GR(国睿)
+Supplier Part
+C19631822
+LCSC Part Name
+降压型 3A 4.5V~40V
+Unique ID
+gge1
+Channel ID
+
+Group ID
+
+Reuse Block
+
+Name
+LM2596S-3.3
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+SMA_L4.3-W2.6-LS5.0-RD
+PARTTYPE
+SS34
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SS34
+PCB Layer
+Default
+Symbol
+SS34_C9900023345
+Designator
+D1
+Name
+SS34
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Unique ID
+gge2
+LCSC Part Name
+SS34
+Supplier Part
+C9900023345
+Manufacturer
+
+Manufacturer Part
+SS34
+Supplier Footprint
+SMA,DO-214AC
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+SMA_L4.3-W2.6-LS5.0-RD
+Description
+
+
+*
+]
+[
+DESIGNATOR
+L1
+FOOTPRINT
+IND-SMD_L7.0-W6.6_FXL0630
+PARTTYPE
+33uH
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+33uH
+PCB Layer
+Default
+Symbol
+33UH_C9900023951
+Designator
+L1
+Name
+33uH
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Unique ID
+gge3
+LCSC Part Name
+33uH
+Supplier Part
+C9900023951
+Manufacturer
+
+Manufacturer Part
+33uH
+Supplier Footprint
+L0630
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+IND-SMD_L7.0-W6.6-H2.8_FXL0630
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+CAP-SMD_L2.0-W1.3-FD
+PARTTYPE
+10uf
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+10uf
+PCB Layer
+Default
+Symbol
+10UF_C9900016685
+Designator
+C1
+Name
+10uf
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Unique ID
+gge4
+LCSC Part Name
+10uf
+Supplier Part
+C9900016685
+Manufacturer
+
+Manufacturer Part
+10uf
+Supplier Footprint
+SMD,2x1.25x1.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+CAP-SMD_L2.0-W1.3-FD
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+CAP-TH_BD8.0-P3.50-D0.6-FD_1
+PARTTYPE
+100uF
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+100uF
+PCB Layer
+Default
+Symbol
+100UF_C9900016884
+Designator
+C2
+Name
+100uF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Unique ID
+gge5
+LCSC Part Name
+100uF
+Supplier Part
+C9900016884
+Manufacturer
+
+Manufacturer Part
+100uF
+Supplier Footprint
+CAP-TH_BD8.0-P3.50-D1.0-FD
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+CAP-TH_BD8.0-P3.50-D0.6-FD_1
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+PCB Layer
+Default
+Symbol
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+Designator
+C3
+Name
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Unique ID
+gge6
+LCSC Part Name
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+Supplier Part
+C9900012833
+Manufacturer
+
+Manufacturer Part
+CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603
+Supplier Footprint
+C0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Description
+
+
+*
+]
+(
+VCC5V 
+U1-1 LM2596S-3.3-Vin Passive 
+U1-5 LM2596S-3.3-ON#/OFF Passive 
+C1-1 10uf-1 Passive 
+C3-1 CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603-1 Input   
+)
+(
+SW 
+U1-2 LM2596S-3.3-Output Passive 
+D1-1 SS34-K Passive 
+L1-1 33uH-1 Passive 
+)
+(
+GND 
+U1-3 LM2596S-3.3-Gnd Passive 
+U1-6 LM2596S-3.3-TAB Passive 
+D1-2 SS34-A Passive 
+C1-2 10uf-2 Passive 
+C2-2 100uF-2 Input   
+C3-2 CAPCER0.1UF16VX5R0603,CAPCER0.1UF25VX5R0603,CAPCER0.1UF16VX7R0603-2 Input   
+)
+(
+VOUT3V3 
+U1-4 LM2596S-3.3-Feedback Passive 
+L1-2 33uH-2 Passive 
+C2-1 100uF-1 Input   
+)
