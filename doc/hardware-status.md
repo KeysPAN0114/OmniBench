@@ -15,7 +15,7 @@
 | `05_Camera_MIPI` | ⬜ 空页 | GC2145 2 MP MIPI-CSI 模组接口 |
 | `06_Audio` | ✅ 完成（2026-12-16） | 单声道音频链路：麦克风 → ES8311 → NS4150B → 喇叭接口，参考/去耦电容齐全 |
 | `07_UART_Debug` | ⬜ 空页 | 4 路 TTL 串口（1 日志 + 3 调试）、ESD 保护、5V 电平转换预留 |
-| `08_Sensors_Current_SD` | ⬜ 空页 | AHT20 温湿度、INA226 电流检测、microSD |
+| `08_Sensors_Current_SD` | ✅ 完成（2026-12-19） | AHT20 温湿度 + INA226 高边电流检测（10mΩ 分流）+ microSD（SDMMC 4-bit，GPIO42–48）+ I²C 上拉 |
 
 ## 2. `01_Power` 电源方案（候选基线）
 
@@ -107,8 +107,26 @@
 - **FPC 数据脚**：按模组手册 pad 11–18 = CLK/D1/D0 差分对，pad 21 = `RSTB`，22-23 = `VCC`，25/26 = 触控 I²C，27/28 = 触控 RST/INT，30 = `TP_VDD`；NC 脚（3/6/8/9/20/24）按手册悬空。
 - **待核对**：U8 的 `OC`（pin6）当前悬空，需对照 MT3608L 手册确认是否要接电阻；背光 EN 目前常亮，需要亮度调节时再改接 GPIO 做 PWM。
 
+### `08_Sensors_Current_SD` 传感器 / 电流 / 存储（2026-12-19 新增）
+
+| 位号 | 型号 | 立创编号 | 封装 | 作用 |
+| --- | --- | --- | --- | --- |
+| U9 | AHT20（奥松） | C2757850 | SMD | 温湿度，I²C（0x38），40~120℃ / 0~100%RH |
+| U10 | INA226AIDGSR（TI） | C49851 | VSSOP-10 | 高边电流/电压/功率监测，I²C（A0/A1→GND=0x40），36V 共模 |
+| U11 | TFR0506LX | C54876366 | — | **6 线** ESD+EMI 滤波，正好覆盖 CLK/CMD/D0–D3（通流式，EP→GND） |
+| J6 | TF-015（自弹带检测） | C113206 | SMD | microSD 卡座：DAT0–3/CMD/CLK/CD + 4 屏蔽脚 |
+| R7 | FRM121WFR010TM 10mΩ ±1% 1W | C7467248 | 1206 | Kelvin 分流电阻，串在 DUT 供电支路 |
+| R8 / R9 | 10kΩ | C25804 | 0603 | **I²C SCL/SDA 上拉**（补历史缺口，全总线共用） |
+| R10 | 10kΩ | C25804 | 0603 | SD 卡检测 `SD_CD` 上拉 |
+| C30 / C31 / C32 | 100nF / 100nF / 10µF | C30926 / C19702 | 0603 | AHT20、INA226、SD 卡座去耦 |
+
+- **电流检测链路**：`03_USB_Dual` 的 F1 输出已改名 **`VBUS_SENSE_P`** → R7（10mΩ）→ `VBUS2` → J4；U10 的 `VIN+`=`VBUS_SENSE_P`、`VIN-`=`VBUS2`、`VBUS`=`VBUS2`，独立测量 DUT 支路电流与母线电压。
+- **SDMMC 分配（GPIO42–48，避开 strapping 35–38 与已用脚）**：`SD_CLK`=GPIO42、`SD_CMD`=43、`SD_D0`=44、`SD_D1`=45、`SD_D2`=46、`SD_D3`=47、`SD_CD`=48 —— 已在 `02_Core` 打标签（P4 SDMMC 可经交换矩阵上任意空闲脚）。
+- **未接（有意）**：AHT20 的 NC 脚、INA226 的 `Alert`（开漏输出，用到再上拉）、SD 数据线的外部上拉（用主控内部上拉）。
+
 ## 3. 校验结果
 
+- **08_Sensors_Current_SD（2026-12-19）**：DRC **0 错误**（仅 `ATTRMATCHCODE` 属性提示 + 工程级 `CHECKFLOATPIN`），无 `SHOWDANDLING`；网表逐脚核对 U9/U10/J6/U11/R7–R10/C30–C32 全部正确（INA226 的 `VIN+`=VBUS_SENSE_P、`VIN-`/`VBUS`=VBUS2；TFR0506LX 12 脚 6 通道成对；R7 串在 VBUS_SENSE_P→VBUS2）；62 个网络。过程中修复 GPIO44/45（SD_D0/D1）两处静默丢段。会话 `close --destroy` 已复核。
 - **04_Display_Touch（2026-12-19）**：DRC **0 错误**（仅剩 `CHECKFLOATPIN`：U3 未分配 GPIO + J5 的 NC 脚 + U8.6），`SHOWDANDLING` 已清零；网表逐脚核对 J5（30 脚）、U8、L2、D1、R6、C27/C28/C29 全部正确（`SW_BST` 与 `BL_VOUT` 分离、二极管方向 K→输出、R6=BL_K→GND）；`DISP_RST`/`TP_RST`/`TP_INT` 三网双端贯通（U3.47/48/49 ↔ J5.21/27/28）。过程中修复三处：SW 走线穿 D1 阴极造成短接、C27 漏接地、GPIO30 横线段静默丢段。会话 `close --destroy` 已复核。
 - **03_USB_Dual（2026-12-17）**：DRC **0 错误**、1 条 `ATTRMATCHCODE` 属性匹配提示；USB 页**无浮空、无悬空警告**（11 个器件全部接通）；网表逐脚核对 J3/J4/U6/U7/R2–R5/F1/C25/C26 全部正确（Rd 5.1k→GND、Rp 56k→+3.3V、PPTC 串 `+5V`→`VBUS2`、ESD 双端同网）；全项目 48 个网络。会话已 `close --destroy`。
 - **06_Audio（2026-12-16）**：DRC **0 错误**、8 条 `SHOWDANDLING` 悬空线端警告（参考电容引出线，外观性质）；网表逐脚核对 U4（21 脚）、U5（8 脚）、MK1/J2/LS1 与 C10–C24 全部正确，四处耦合电容两侧网络已分离（`MIC_RAW`↔`MIC_P`、`AOUT_P`↔`AMP_INP`、`AOUT_N`↔`AMP_INN`、`AMP_BYP`↔`GND`）；截图目视无重叠。会话 `close --destroy` 已复核。
@@ -128,7 +146,7 @@
 
 ## 6. 待办与风险
 
-1. 已完成 5 个图页（01/02/03/04/06）；剩余 3 个（`05_Camera_MIPI`、`07_UART_Debug`、`08_Sensors_Current_SD`）待绘制，其中 `07_UART_Debug` 需先定日志口用 C6 的 UART（模组 pin16/17）还是 P4 的 GPIO37/38。
+1. 已完成 6 个图页（01/02/03/04/06/08）；剩余 2 个（`05_Camera_MIPI`、`07_UART_Debug`）待绘制，其中 `07_UART_Debug` 需先定日志口用 C6 的 UART（模组 pin16/17）还是 P4 的 GPIO37/38。
 2. IP5306 充电电流为**自适应**（最大 2.1A），不能外部设定为 1A；若必须精确 1A，换 ETA9640（C2762434，ISET 电阻）。
 3. J1 料号为社区伪编号，下单前替换。
 4. LDO 从 5V 降到 3.3V 的功耗与温升需在整机功耗预算后复核，必要时改 buck。
@@ -136,6 +154,7 @@
 6. 需取得 `PCBA-ESP32-P4-Core-A` 模组数据手册，核对 `ESP_LDO_VO4`、`CHIP_PU`、`C6_CHIP_PU`、`LAN_OUT` 的外围要求。
 7. `03_USB_Dual`：按 C283541 连接器手册核对 Type-C 数据脚 `1`–`4` 的 D+/D− 对应；#2 口防反灌待换有源限流开关（PPTC 仅过流保护）。
 8. `04_Display_Touch`：对照 MT3608L 手册确认 `OC`（pin6）接法；背光 PWM 调光（EN 改接 GPIO）与屏的初始化序列/时序待样机验证。
+9. `08_Sensors_Current_SD`：**分流电阻 10mΩ 是占位值**，须按 DUT 电压/最大电流/精度重算（计划待办第 3 条）；INA226 是 TI 器件，国产替代待量程明确后比对；INA226 的 `Alert` 悬空。
 
 ## 7. 相关文档
 
