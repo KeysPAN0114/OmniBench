@@ -1,6 +1,6 @@
 # OmniBench 硬件当前状态
 
-> 更新日期：2026-12-15。本文记录硬件设计的**进行中状态**，不是已验证 BOM；所有器件均为候选基线，选型依据与待确认项见 [development-plan.md](development-plan.md)。
+> 更新日期：2026-12-19。本文记录硬件设计的**进行中状态**，不是已验证 BOM；所有器件均为候选基线，选型依据与待确认项见 [development-plan.md](development-plan.md)。
 
 ## 1. 原理图进度
 
@@ -9,9 +9,9 @@
 | 图页 | 状态 | 内容 / 计划 |
 | --- | --- | --- |
 | `01_Power` | ✅ 已完成（2026-12-14） | 电源管理：国产充放电 SoC + 国产 LDO，输出 5V / 3.3V |
-| `02_Core` | ✅ 供电部分完成（2026-12-15） | 核心板模组 U3 + `+3.3V`/`GND` 供电 + C7/C8/C9 去耦；**IO 网络标签与 GPIO 引脚分配待做** |
+| `02_Core` | ✅ 供电 + IO 标签完成（2026-12-19） | 核心板模组 U3 供电与去耦；IO 标签已全（音频 I2S/I2C、USB1/USB、DSI、CSI、`DISP_RST`/`TP_RST`/`TP_INT`） |
 | `03_USB_Dual` | ✅ 完成（2026-12-17） | 双 Type-C：#1 烧录/调试 + 整板 5V 输入，#2 DUT 仅 Host（CC 上拉 + PPTC 限流），D+/D− 均带 ESD |
-| `04_Display_Touch` | ⬜ 空页 | 4.3 寸 MIPI-DSI 屏（GC9503）+ GT911 触控 + 背光驱动 |
+| `04_Display_Touch` | ✅ 完成（2026-12-19） | YDP430BT009 4.3" MIPI-DSI 屏（30P FPC，屏内触控 I²C）+ MT3608L 背光升压（12.2V/40mA） |
 | `05_Camera_MIPI` | ⬜ 空页 | GC2145 2 MP MIPI-CSI 模组接口 |
 | `06_Audio` | ✅ 完成（2026-12-16） | 单声道音频链路：麦克风 → ES8311 → NS4150B → 喇叭接口，参考/去耦电容齐全 |
 | `07_UART_Debug` | ⬜ 空页 | 4 路 TTL 串口（1 日志 + 3 调试）、ESD 保护、5V 电平转换预留 |
@@ -88,8 +88,28 @@
 - **待核对**：Type-C 数据脚在符号里只标 `1`–`4`，按 Type-C 标准物理顺序 A6/A7/B7/B6 接成 **1&4=D+、2&3=D−**，需对照 C283541 连接器手册确认（若接反仅影响枚举、不会损坏器件）。
 - **待补**：#2 的防反灌 —— 当前 PPTC 只提供过流保护、不阻反向；拿到有源限流开关料号后替换（`searchByProperties` 核对）。
 
+### `04_Display_Touch` 显示与触控（2026-12-19 新增）
+
+**屏**：YDP430BT009（osptek，资料在 `doc/display/`）—— 4.3" IPS_incell、480×800、驱动 IC **ST7102**、接口 **MIPI 2-lane + I²C**、30P/0.5mm FPC、背光 8 LED = **12.2V（10.8–13.6）/ 40mA**、供电 **VDD 3.0/3.3/3.6V**（第 8 页的 2.8V 是功耗测试条件，正常供电取 3.3V）。
+
+| 位号 | 型号 | 立创编号 | 封装 | 作用 |
+| --- | --- | --- | --- | --- |
+| J5 | 0.5TBQP-30P-1 | C3975120 | FPC 30P/0.5mm 翻盖 | 屏 + 触控排线座（31/32 为屏蔽脚 → GND） |
+| U8 | MT3608L（西安航天民芯） | C2932326 | SOT-23-6 | 背光升压 5V → 13.6V（FB=0.6V 恒流） |
+| L2 | CKST0502-10uH/M | C9900015114 | SMD 5.7×5.1 | 10µH / 3A 升压电感 |
+| D1 | SS310（SMA） | C9900016953 | SMA | 升压续流肖特基 3A/100V |
+| R6 | RC0603FR-0715RL（15Ω） | C128059 | 0603 | LED 恒流采样 `0.6V/40mA` |
+| C27 | CL10A105KB8NNNC（1µF/**50V**） | C15849 | 0603 | 升压输出（耐压已核对，原 10µF 只有 10V 不可用） |
+| C28 / C29 | 10µF / 100nF | C19702 / C30926 | 0603 | 升压输入、屏 VCC 去耦 |
+
+- **网络**：MIPI 6 线 → `DSI_CLK_P/N`、`DSI_DATA0_P/N`、`DSI_DATA1_P/N`（02_Core 已备）；触控 I²C → `I2C_SCL`/`I2C_SDA`；`RSTB`→`DISP_RST`（GPIO28）、`TP_RST`→GPIO29、`TP_INT`→GPIO30；`VCC` 与 `TP_VDD`→`+3.3V`；背光 `BL_VOUT`/`BL_K`。
+- **背光拓扑**：`+5V`→L2→`SW_BST`→D1→`BL_VOUT`→LEDA；LEDK→R6→`GND`，U8 `FB` 采样 R6 恒流 40mA；`EN` 接 `+5V` 常亮（**PWM 调光未做**）。
+- **FPC 数据脚**：按模组手册 pad 11–18 = CLK/D1/D0 差分对，pad 21 = `RSTB`，22-23 = `VCC`，25/26 = 触控 I²C，27/28 = 触控 RST/INT，30 = `TP_VDD`；NC 脚（3/6/8/9/20/24）按手册悬空。
+- **待核对**：U8 的 `OC`（pin6）当前悬空，需对照 MT3608L 手册确认是否要接电阻；背光 EN 目前常亮，需要亮度调节时再改接 GPIO 做 PWM。
+
 ## 3. 校验结果
 
+- **04_Display_Touch（2026-12-19）**：DRC **0 错误**（仅剩 `CHECKFLOATPIN`：U3 未分配 GPIO + J5 的 NC 脚 + U8.6），`SHOWDANDLING` 已清零；网表逐脚核对 J5（30 脚）、U8、L2、D1、R6、C27/C28/C29 全部正确（`SW_BST` 与 `BL_VOUT` 分离、二极管方向 K→输出、R6=BL_K→GND）；`DISP_RST`/`TP_RST`/`TP_INT` 三网双端贯通（U3.47/48/49 ↔ J5.21/27/28）。过程中修复三处：SW 走线穿 D1 阴极造成短接、C27 漏接地、GPIO30 横线段静默丢段。会话 `close --destroy` 已复核。
 - **03_USB_Dual（2026-12-17）**：DRC **0 错误**、1 条 `ATTRMATCHCODE` 属性匹配提示；USB 页**无浮空、无悬空警告**（11 个器件全部接通）；网表逐脚核对 J3/J4/U6/U7/R2–R5/F1/C25/C26 全部正确（Rd 5.1k→GND、Rp 56k→+3.3V、PPTC 串 `+5V`→`VBUS2`、ESD 双端同网）；全项目 48 个网络。会话已 `close --destroy`。
 - **06_Audio（2026-12-16）**：DRC **0 错误**、8 条 `SHOWDANDLING` 悬空线端警告（参考电容引出线，外观性质）；网表逐脚核对 U4（21 脚）、U5（8 脚）、MK1/J2/LS1 与 C10–C24 全部正确，四处耦合电容两侧网络已分离（`MIC_RAW`↔`MIC_P`、`AOUT_P`↔`AMP_INP`、`AOUT_N`↔`AMP_INN`、`AMP_BYP`↔`GND`）；截图目视无重叠。会话 `close --destroy` 已复核。
 - **02_Core（2026-12-15）**：DRC **0 错误**、4 条警告（U3 一条 `ATTRMATCHCODE` 属性匹配提示 + 未接 IO 的 `CHECKFLOATPIN`）；网表逐脚确认 U3 的 1/3/7/25/32/41/44/79/80 = `GND`、77/78 = `+3.3V`，C7/C8/C9 = `+3.3V` ↔ `GND`；截图目视核对无重叠。会话已 `close --destroy`。
@@ -108,13 +128,14 @@
 
 ## 6. 待办与风险
 
-1. `02_Core` 的 IO 标签已完成（音频 `I2S_*`/`I2C_*`、USB、DSI/CSI 均已映射）；剩余 4 个图页（04/05/07/08）待绘制，其中 `07_UART_Debug` 需先定日志口用 C6 的 UART（模组 pin16/17）还是 P4 的 GPIO37/38。
+1. 已完成 5 个图页（01/02/03/04/06）；剩余 3 个（`05_Camera_MIPI`、`07_UART_Debug`、`08_Sensors_Current_SD`）待绘制，其中 `07_UART_Debug` 需先定日志口用 C6 的 UART（模组 pin16/17）还是 P4 的 GPIO37/38。
 2. IP5306 充电电流为**自适应**（最大 2.1A），不能外部设定为 1A；若必须精确 1A，换 ETA9640（C2762434，ISET 电阻）。
 3. J1 料号为社区伪编号，下单前替换。
 4. LDO 从 5V 降到 3.3V 的功耗与温升需在整机功耗预算后复核，必要时改 buck。
 5. 整机峰值功耗预算尚未建立，影响 USB-C PD 档位与电源树最终定案。
 6. 需取得 `PCBA-ESP32-P4-Core-A` 模组数据手册，核对 `ESP_LDO_VO4`、`CHIP_PU`、`C6_CHIP_PU`、`LAN_OUT` 的外围要求。
 7. `03_USB_Dual`：按 C283541 连接器手册核对 Type-C 数据脚 `1`–`4` 的 D+/D− 对应；#2 口防反灌待换有源限流开关（PPTC 仅过流保护）。
+8. `04_Display_Touch`：对照 MT3608L 手册确认 `OC`（pin6）接法；背光 PWM 调光（EN 改接 GPIO）与屏的初始化序列/时序待样机验证。
 
 ## 7. 相关文档
 
